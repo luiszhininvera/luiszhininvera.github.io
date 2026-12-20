@@ -56,7 +56,7 @@ education:
   logo: /assets/images/badges/yachay_logo.png
   position: >-
     School of Mathematical and Computer Science <br/>
-    B.S. in Information Technology Engineering
+    B.S. in Computer Science
   date: Apr. 2015 - Mar. 2020  
 
 experience:
@@ -131,7 +131,9 @@ awards:
 - name: Award for Scientific Merit. Municipality of La Maná, Ecuador
   date: 2021
 - name: Top 3. LANEC Shrimp Challenge
+  date: 2021
 - name: Top 10. HackTech COVID
+  date: 2021
 
 teaching:
 - name: Lecturer, Machine Learning and Applied Data Science (Master's). Yachay Tech University
@@ -151,21 +153,23 @@ theses:
   advisors: Elena Navarro, Víctor López-Jaquero
   note: Cum laude, International Mention
   description: >-
-    Social AI agents that combine Theory of Mind, multi-agent reinforcement learning and continual learning to adapt their decisions in dynamic social environments.
+    A cognitively grounded framework that integrates Theory of Mind, Reinforcement Learning and Continual Learning in a multi-agent system to model, predict and intervene in bullying scenarios.
+  link: /assets/theses/PhD_Thesis_Zhinin-Vera_UCLM_2025.pdf
 - level: M.Sc. Thesis
   title: A Computer Vision Approach to Detect and Classify Instances in Bone Marrow Aspirate Smear
   school: Polytechnic University of Madrid
   date: 2021
-  advisors: Víctor Maojo
+  advisors: Víctor Maojo, Sergio Paraíso
   description: >-
     Computer vision and deep learning to detect and classify instances in bone marrow aspirate smear images.
 - level: B.Sc. Thesis
   title: Credit Card Fraud Detection using Artificial Intelligence
   school: Yachay Tech University
-  date: 2020
+  date: Mar. 2020
   advisors: Oscar Chang
   description: >-
-    AI techniques, including reinforcement learning, for fraud detection on highly imbalanced credit card data.
+    Q-Credit Card Fraud Detector: a system that combines Deep Learning, Autoencoders and Neural Agents trained with Q-learning to classify genuine and fraudulent transactions on an imbalanced dataset (98.1% accuracy).
+  link: /assets/theses/BSc_Thesis_Zhinin-Vera_YachayTech_2020.pdf
 
 projects:
 - name: Human Digital Twins for fostering Prosocial Behaviour (PID2022-140907OB-I00). UCLM

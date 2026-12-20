@@ -14,4 +14,6 @@ authors:
   - José Enrique Colimba Néjer
   - Luis Zhinin-Vera
   - Cesar Guevara
+links:
+  Paper: https://doi.org/10.1007/978-3-032-45367-9_9
 ---

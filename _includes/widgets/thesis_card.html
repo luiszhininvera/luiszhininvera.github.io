@@ -9,7 +9,7 @@
         </div>
         <div class="small">{{ t.school }}{% if t.advisors %} &middot; Advisors: {{ t.advisors }}{% endif %}{% if t.note %} &middot; <em>{{ t.note }}</em>{% endif %}</div>
         <div class="small text-muted">{{ t.description }}</div>
-        {% if t.link %}<div class="small"><a href="{{ t.link }}" target="_blank">[Thesis]</a></div>{% endif %}
+        {% if t.link %}<div class="small"><a href="{{ t.link }}" target="_blank">[PDF]</a></div>{% endif %}
     </div>
     {% endfor %}
 </div>

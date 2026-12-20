@@ -15,4 +15,6 @@ authors:
   - Vladimir Bonilla
   - Cesar Guevara
   - Fernando Villalba-Meneses
+links:
+  Paper: https://doi.org/10.1007/978-3-032-29254-4_16
 ---
