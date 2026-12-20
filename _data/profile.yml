@@ -158,10 +158,11 @@ theses:
 - level: M.Sc. Thesis
   title: A Computer Vision Approach to Detect and Classify Instances in Bone Marrow Aspirate Smear
   school: Polytechnic University of Madrid
-  date: 2021
+  date: Jul. 2021
   advisors: Víctor Maojo, Sergio Paraíso
   description: >-
-    Computer vision and deep learning to detect and classify instances in bone marrow aspirate smear images.
+    A novel cell-detection method based on the YOLACT algorithm, tested on public datasets (AML Dataset) and data from Hospital 12 de Octubre, with accuracy and precision above 90%.
+  link: /assets/theses/MSc_Thesis_Zhinin-Vera_UPM_2021.pdf
 - level: B.Sc. Thesis
   title: Credit Card Fraud Detection using Artificial Intelligence
   school: Yachay Tech University
