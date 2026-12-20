@@ -1,0 +1,16 @@
+{% if site.data.profile.theses %}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-graduation-cap"></i> Theses</h6>
+    {% for t in site.data.profile.theses %}
+    <div class="p-3 {% unless forloop.last %}border-bottom border-gray{% endunless %}">
+        <div class="d-flex">
+            <div><span class="badge badge-pill badge-info badge-publication">{{ t.level }}</span> <strong>{{ t.title }}</strong></div>
+            <div class="ml-auto no-break small text-muted"><em>{{ t.date }}</em></div>
+        </div>
+        <div class="small">{{ t.school }}{% if t.advisors %} &middot; Advisors: {{ t.advisors }}{% endif %}{% if t.note %} &middot; <em>{{ t.note }}</em>{% endif %}</div>
+        <div class="small text-muted">{{ t.description }}</div>
+        {% if t.link %}<div class="small"><a href="{{ t.link }}" target="_blank">[Thesis]</a></div>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

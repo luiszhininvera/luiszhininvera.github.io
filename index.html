@@ -18,9 +18,13 @@ navbar_title: Home (Layout 2)
 
 {% if site.data.display.homepage.show_selected_publications %}
     {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+    {% assign total_pubs = site.publications | size %}
+    {% capture pubs_title %}<i class="fas fa-star"></i> Selected Publications (6/{{ total_pubs }}){% endcapture %}
     {% 
         include widgets/publication_card.html 
         publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications (6/37)'
+        title=pubs_title
     %}
 {% endif %}
+
+{% include widgets/thesis_card.html %}

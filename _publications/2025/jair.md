@@ -2,10 +2,10 @@
 title:          "Integrating Theory of Mind, Reinforcement Learning, and Continual Learning"
 date:           2025-04-12 00:01:00 +0800
 selected:       true
-pub:            "Journal of Artificial Intelligence"
-pub_pre:        "Submitted to "
+pub:            "Journal of Artificial Intelligence Research (JAIR)"
+pub_pre:        "Under review at "
 #pub_post:       ' Accepted, waiting publication.'
-pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Submitted</span>'
+pub_last:       ' <span class="badge badge-pill badge-publication badge-warning">Under review</span>'
 pub_date:       "2025"
 #semantic_scholar_id: e4c42bdc965130703cd12fcb0786da4dba90fe47  # use this to retrieve citation count
 abstract: >-
