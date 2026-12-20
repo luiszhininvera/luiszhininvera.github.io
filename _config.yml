@@ -16,6 +16,7 @@
 baseurl: "" # the subpath of your site, e.g. /blog
 
 # Build settings
+future: true
 markdown: kramdown
 plugins:
   - jekyll-email-protect
