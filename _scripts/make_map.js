@@ -12,7 +12,7 @@ const homeMatch = /home:[\s\S]*?code: (\w+)[\s\S]*?id: (\d+)/.exec(yml);
 const home = +homeMatch[2];
 const codeOf = { [home]: homeMatch[1] };
 const visited = new Set();
-for (const m of yml.matchAll(/\{name: ([^,]+), code: (\w+), id: (\d+)\}/g)) { visited.add(+m[3]); codeOf[+m[3]] = m[2]; }
+for (const m of yml.matchAll(/\{name: ([^,]+), code: "?(\w+)"?, id: (\d+)\}/g)) { visited.add(+m[3]); codeOf[+m[3]] = m[2]; }
 
 const W = 960;
 let countries = topo.feature(world, world.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');

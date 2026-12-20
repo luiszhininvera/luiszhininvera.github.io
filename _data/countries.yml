@@ -1,5 +1,6 @@
 # Paises visitados (sin contar Ecuador, que es el pais de origen).
 # name = nombre que se muestra, code = bandera (ISO alpha-2), id = codigo numerico ISO para el mapa.
+# OJO: el codigo de Noruega va entre comillas ("no"), si no YAML lo lee como falso.
 # Al cambiar esta lista, ejecuta scripts/make_map.js para regenerar el mapa.
 home:
   name: Ecuador
@@ -44,7 +45,7 @@ visited:
   - {name: Poland, code: pl, id: 616}
   - {name: Czechia, code: cz, id: 203}
   - {name: Latvia, code: lv, id: 428}
-  - {name: Norway, code: no, id: 578}
+  - {name: Norway, code: "no", id: 578}
   - {name: Finland, code: fi, id: 246}
   - {name: Estonia, code: ee, id: 233}
   - {name: Morocco, code: ma, id: 504}
