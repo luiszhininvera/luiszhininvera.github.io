@@ -7,11 +7,20 @@ navbar_title: About me
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
     <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-user"></i> A bit more about me</h6>
     <div class="p-3 p-md-4">
+        {% assign now_year = "now" | date: "%Y" | plus: 0 %}
+        {% assign now_month = "now" | date: "%-m" | plus: 0 %}
+        {% assign age = now_year | minus: 1997 %}
+        {% if now_month < 5 %}{% assign age = age | minus: 1 %}{% endif %}
         <p>
-            I’m 29 and I’m from <strong>La Maná</strong>, a city in the province of Cotopaxi, Ecuador.
+            I’m {{ age }} and I’m from <strong>La Maná</strong>, a city in the province of Cotopaxi, Ecuador.
         </p>
         <p>
             So far I have visited <strong>43 countries</strong>, and I keep counting.
+        </p>
+        <p class="mb-2">
+            <strong>The path so far:</strong> La Maná <i class="fas fa-long-arrow-alt-right"></i> Urcuquí (Yachay Tech)
+            <i class="fas fa-long-arrow-alt-right"></i> Madrid (UPM) <i class="fas fa-long-arrow-alt-right"></i> Albacete (UCLM)
+            <i class="fas fa-long-arrow-alt-right"></i> Valencia (Sensing Tools) <i class="fas fa-long-arrow-alt-right"></i> Umeå
         </p>
         <ul class="list-unstyled mb-0 small text-muted">
             <li><i class="fas fa-map-marker-alt fa-fw"></i> From La Maná, Cotopaxi, Ecuador</li>
@@ -37,7 +46,7 @@ navbar_title: About me
         {% endif %}
         <div class="{% if entry.photo %}col-md-8 pl-md-0{% else %}col-12{% endif %} p-3">
             <h5 class="mt-0 mb-1 font-weight-normal">{{ entry.title }}</h5>
-            <p class="small text-muted mb-2">{{ entry.date | date: "%B %-d, %Y" }}{% if entry.place %} &middot; {{ entry.place }}{% endif %}</p>
+            <p class="small text-muted mb-2">{% if entry.when %}{{ entry.when }}{% if entry.place %} &middot; {% endif %}{% endif %}{% if entry.place %}{{ entry.place }}{% endif %}</p>
             <div>{{ entry.content }}</div>
         </div>
     </div>
