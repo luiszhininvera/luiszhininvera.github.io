@@ -19,7 +19,6 @@ navbar_title: About me
             I have visited <strong>{{ total }} countries</strong> so far, and I keep counting.
         </p>
         <ul class="list-unstyled mb-0 small">
-            <li class="mb-1"><i class="fas fa-city fa-fw text-muted"></i> <strong>Bases:</strong> Urcuquí &middot; Madrid &middot; Albacete &middot; Valencia &middot; Umeå</li>
             <li class="mb-1"><i class="fas fa-music fa-fw text-muted"></i> <strong>On repeat:</strong> José Madero, Radiohead</li>
             <li class="mb-1"><i class="fas fa-briefcase fa-fw text-muted"></i> <strong>Day job:</strong> AI Postdoctoral Researcher at Sensing Tools</li>
             {% if site.data.profile.instagram %}
@@ -29,20 +28,21 @@ navbar_title: About me
     </div>
 </div>
 
+<style>.photo-45 { aspect-ratio: 4 / 5; object-fit: cover; display: block; }</style>
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
     <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-mountain"></i> Where I’m from</h6>
     <div class="p-3 p-md-4">
         <div class="row">
             <div class="col-md-4 mb-3 mb-md-0">
-                <img src="{{ '/assets/images/photos/about/cotopaxi.jpg' | relative_url }}" alt="Cotopaxi volcano" loading="lazy" class="w-100 rounded-sm">
+                <img src="{{ '/assets/images/photos/about/cotopaxi.jpg' | relative_url }}" alt="Cotopaxi volcano" loading="lazy" class="w-100 rounded-sm photo-45">
                 <p class="small text-muted mt-2 mb-0">Cotopaxi, the volcano that gives the province its name.</p>
             </div>
             <div class="col-md-4 mb-3 mb-md-0">
-                <img src="{{ '/assets/images/photos/about/la-mana-sunset.jpg' | relative_url }}" alt="Sunset in La Maná" loading="lazy" class="w-100 rounded-sm">
+                <img src="{{ '/assets/images/photos/about/la-mana-sunset.jpg' | relative_url }}" alt="Sunset in La Maná" loading="lazy" class="w-100 rounded-sm photo-45" style="object-position:20% 50%">
                 <p class="small text-muted mt-2 mb-0">La Maná at sunset.</p>
             </div>
             <div class="col-md-4">
-                <img src="{{ '/assets/images/photos/about/la-mana-tree.jpg' | relative_url }}" alt="The big tree by the bridge in La Maná" loading="lazy" class="w-100 rounded-sm">
+                <img src="{{ '/assets/images/photos/about/la-mana-tree.jpg' | relative_url }}" alt="The big tree by the bridge in La Maná" loading="lazy" class="w-100 rounded-sm photo-45">
                 <p class="small text-muted mt-2 mb-0">The tree by the bridge. Everyone in La Maná has seen it.</p>
             </div>
         </div>
@@ -133,19 +133,19 @@ navbar_title: About me
 {% if diary.size > 0 %}
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
     <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-book-open"></i> Diary</h6>
-    {% for entry in diary %}
-    <div class="row no-gutters {% unless forloop.last %}border-bottom border-gray{% endunless %}">
-        {% if entry.photo %}
-        <div class="col-md-4 p-3">
-            <img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" loading="lazy" class="w-100 rounded-sm">
-        </div>
-        {% endif %}
-        <div class="{% if entry.photo %}col-md-8 pl-md-0{% else %}col-12{% endif %} p-3">
-            <h5 class="mt-0 mb-1 font-weight-normal">{{ entry.title }}</h5>
-            <p class="small text-muted mb-2">{% if entry.when %}{{ entry.when }}{% if entry.place %} &middot; {% endif %}{% endif %}{% if entry.place %}{{ entry.place }}{% endif %}</p>
-            <div>{{ entry.content }}</div>
+    <div class="p-3 p-md-4">
+        <div class="row">
+            {% for entry in diary %}
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                {% if entry.photo %}
+                <a href="{{ entry.photo | relative_url }}" target="_blank"><img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" loading="lazy" class="w-100 rounded-sm photo-45"></a>
+                {% endif %}
+                <div class="small mt-1"><strong>{{ entry.title }}</strong></div>
+                <div class="small text-muted">{% if entry.when %}{{ entry.when }}{% if entry.place %} &middot; {% endif %}{% endif %}{% if entry.place and entry.place != entry.title %}{{ entry.place }}{% endif %}</div>
+                {% if entry.content != "" %}<div class="small mt-1">{{ entry.content }}</div>{% endif %}
+            </div>
+            {% endfor %}
         </div>
     </div>
-    {% endfor %}
 </div>
 {% endif %}

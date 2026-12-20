@@ -2,7 +2,8 @@
 // Uso (desde la raiz del repo): npm install world-atlas@2 topojson-client d3-geo && node _scripts/make_map.js
 const fs = require('fs');
 const topo = require('topojson-client');
-const { geoEqualEarth, geoPath, geoCentroid } = require('d3-geo');
+const d3 = require('d3-geo');
+const { geoPath, geoCentroid } = d3;
 const world = require('world-atlas/countries-110m.json');      // formas ligeras
 const world50 = require('world-atlas/countries-50m.json');     // solo para ubicar los paises diminutos
 
@@ -13,10 +14,20 @@ const codeOf = { [home]: homeMatch[1] };
 const visited = new Set();
 for (const m of yml.matchAll(/\{name: ([^,]+), code: (\w+), id: (\d+)\}/g)) { visited.add(+m[3]); codeOf[+m[3]] = m[2]; }
 
-const W = 960, H = 500;
-const projection = geoEqualEarth().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
-const path = geoPath(projection).digits(1);
+const W = 960;
 let countries = topo.feature(world, world.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
+// Proyeccion: PROJECTION=mercator (por defecto) | naturalEarth | equalEarth
+const PROJ = process.env.PROJECTION || 'mercator';
+let projection, vbY, vbH;
+if (PROJ === 'mercator') {
+  projection = d3.geoMercator().rotate([-10, 0]).scale((W - 4) / (2 * Math.PI)).translate([W / 2, 0]);
+  vbY = projection([0, 76])[1]; vbH = projection([0, -57])[1] - vbY;   // de Svalbard a Tierra del Fuego
+} else {
+  projection = ({ naturalEarth: d3.geoNaturalEarth1, equalEarth: d3.geoEqualEarth })[PROJ]();
+  projection.fitWidth(W - 4, { type: 'Sphere' }).translate([W / 2, projection.translate()[1]]);
+  vbY = 0; vbH = geoPath(projection).bounds({ type: 'Sphere' })[1][1] * 0.93;
+}
+const path = geoPath(projection).digits(1);
 
 // Francia y Paises Bajos incluyen territorios de ultramar en estos datos: nos quedamos con la parte europea
 const keepEurope = { 250: c => c[0] > -6 && c[1] > 40, 528: c => c[0] > 2 && c[1] > 50 };
@@ -28,7 +39,7 @@ countries = countries.map(f => {
 });
 
 // SVG para incluir directamente en la pagina (hace falta para que sea interactivo)
-let svg = `<svg id="visited-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 455" role="group" aria-label="World map with the countries I have visited">\n`;
+let svg = `<svg id="visited-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 ${vbY.toFixed(1)} ${W} ${vbH.toFixed(1)}" role="group" aria-label="World map with the countries I have visited">\n`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const layer = (pred, cls, interactive) => {
   for (const f of countries) if (pred(+f.id)) {
