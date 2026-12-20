@@ -4,34 +4,49 @@ title: About me
 navbar_title: About me
 ---
 
+{% assign now_year = "now" | date: "%Y" | plus: 0 %}
+{% assign now_month = "now" | date: "%-m" | plus: 0 %}
+{% assign age = now_year | minus: 1997 %}
+{% if now_month < 5 %}{% assign age = age | minus: 1 %}{% endif %}
+{% assign total = site.data.countries.visited | size | plus: 1 %}
+
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-user"></i> A bit more about me</h6>
+    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-user"></i> About me</h6>
     <div class="p-3 p-md-4">
-        {% assign now_year = "now" | date: "%Y" | plus: 0 %}
-        {% assign now_month = "now" | date: "%-m" | plus: 0 %}
-        {% assign age = now_year | minus: 1997 %}
-        {% if now_month < 5 %}{% assign age = age | minus: 1 %}{% endif %}
-        <p>
-            I’m {{ age }} and I’m from <strong>La Maná</strong>, a city in the province of Cotopaxi, Ecuador.
+        <h4 class="font-weight-normal mb-1">Est. May ’97 &middot; La Maná, Ecuador</h4>
+        <p class="text-muted mb-3">{{ age }} years old &middot; from Cotopaxi, Ecuador</p>
+        <p class="mb-3">
+            I have visited <strong>{{ total }} countries</strong> so far, and I keep counting.
         </p>
-        <p>
-            So far I have visited <strong>43 countries</strong>, and I keep counting.
-        </p>
-        <p class="mb-2">
-            <strong>The path so far:</strong> La Maná <i class="fas fa-long-arrow-alt-right"></i> Urcuquí (Yachay Tech)
-            <i class="fas fa-long-arrow-alt-right"></i> Madrid (UPM) <i class="fas fa-long-arrow-alt-right"></i> Albacete (UCLM)
-            <i class="fas fa-long-arrow-alt-right"></i> Valencia (Sensing Tools) <i class="fas fa-long-arrow-alt-right"></i> Umeå
-        </p>
-        <ul class="list-unstyled mb-0 small text-muted">
-            <li><i class="fas fa-map-marker-alt fa-fw"></i> From La Maná, Cotopaxi, Ecuador</li>
-            <li><i class="fas fa-globe-americas fa-fw"></i> 43 countries visited</li>
-            <li><i class="fas fa-briefcase fa-fw"></i> AI Postdoctoral Researcher at Sensing Tools</li>
+        <ul class="list-unstyled mb-0 small">
+            <li class="mb-1"><i class="fas fa-city fa-fw text-muted"></i> <strong>Bases:</strong> Urcuquí &middot; Madrid &middot; Albacete &middot; Valencia &middot; Umeå</li>
+            <li class="mb-1"><i class="fas fa-music fa-fw text-muted"></i> <strong>On repeat:</strong> José Madero, Radiohead</li>
+            <li class="mb-1"><i class="fas fa-briefcase fa-fw text-muted"></i> <strong>Day job:</strong> AI Postdoctoral Researcher at Sensing Tools</li>
             {% if site.data.profile.instagram %}
-            <li><i class="fab fa-instagram fa-fw"></i> <a href="https://www.instagram.com/{{ site.data.profile.instagram }}" target="_blank">@{{ site.data.profile.instagram }}</a></li>
+            <li><i class="fab fa-instagram fa-fw text-muted"></i> <a href="https://www.instagram.com/{{ site.data.profile.instagram }}" target="_blank">@{{ site.data.profile.instagram }}</a></li>
             {% endif %}
         </ul>
     </div>
 </div>
+
+{% if site.data.countries %}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-globe-americas"></i> Where I have been ({{ total }} countries)</h6>
+    <div class="p-3 p-md-4">
+        <img src="{{ '/assets/images/map/visited.svg' | relative_url }}" alt="World map with the countries I have visited" class="w-100 mb-3">
+        <div class="small text-muted mb-2">
+            <span class="d-inline-block rounded-circle align-middle mr-1" style="width:10px;height:10px;background:#f5a524"></span>Home
+            <span class="d-inline-block rounded-circle align-middle ml-3 mr-1" style="width:10px;height:10px;background:#2f7de1"></span>Visited
+        </div>
+        <div class="d-flex flex-wrap">
+            <img src="{{ '/assets/images/flags/' | append: site.data.countries.home.code | append: '.svg' | relative_url }}" alt="{{ site.data.countries.home.name }}" title="{{ site.data.countries.home.name }} (home)" loading="lazy" class="mr-2 mb-2 rounded-sm border" style="height:22px">
+            {% for c in site.data.countries.visited %}
+            <img src="{{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="{{ c.name }}" title="{{ c.name }}" loading="lazy" class="mr-2 mb-2 rounded-sm border" style="height:22px">
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
 
 {% assign diary = site.diary | sort: "date" | reverse %}
 {% if diary.size > 0 %}
@@ -41,7 +56,7 @@ navbar_title: About me
     <div class="row no-gutters {% unless forloop.last %}border-bottom border-gray{% endunless %}">
         {% if entry.photo %}
         <div class="col-md-4 p-3">
-            <img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" class="w-100 rounded-sm">
+            <img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" loading="lazy" class="w-100 rounded-sm">
         </div>
         {% endif %}
         <div class="{% if entry.photo %}col-md-8 pl-md-0{% else %}col-12{% endif %} p-3">

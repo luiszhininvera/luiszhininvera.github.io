@@ -1,0 +1,50 @@
+# Paises visitados (sin contar Ecuador, que es el pais de origen).
+# name = nombre que se muestra, code = bandera (ISO alpha-2), id = codigo numerico ISO para el mapa.
+# Al cambiar esta lista, ejecuta scripts/make_map.js para regenerar el mapa.
+home:
+  name: Ecuador
+  code: ec
+  id: 218
+visited:
+  - {name: Mexico, code: mx, id: 484}
+  - {name: Peru, code: pe, id: 604}
+  - {name: Chile, code: cl, id: 152}
+  - {name: Spain, code: es, id: 724}
+  - {name: El Salvador, code: sv, id: 222}
+  - {name: Netherlands, code: nl, id: 528}
+  - {name: Denmark, code: dk, id: 208}
+  - {name: Sweden, code: se, id: 752}
+  - {name: Panama, code: pa, id: 591}
+  - {name: Brazil, code: br, id: 76}
+  - {name: Colombia, code: co, id: 170}
+  - {name: Malta, code: mt, id: 470}
+  - {name: Portugal, code: pt, id: 620}
+  - {name: France, code: fr, id: 250}
+  - {name: Italy, code: it, id: 380}
+  - {name: Vatican City, code: va, id: 336}
+  - {name: San Marino, code: sm, id: 674}
+  - {name: Luxembourg, code: lu, id: 442}
+  - {name: Belgium, code: be, id: 56}
+  - {name: Germany, code: de, id: 276}
+  - {name: Monaco, code: mc, id: 492}
+  - {name: Hungary, code: hu, id: 348}
+  - {name: Slovakia, code: sk, id: 703}
+  - {name: Austria, code: at, id: 40}
+  - {name: Bolivia, code: bo, id: 68}
+  - {name: Turkey, code: tr, id: 792}
+  - {name: Israel, code: il, id: 376}
+  - {name: Jordan, code: jo, id: 400}
+  - {name: Palestine, code: ps, id: 275}
+  - {name: Switzerland, code: ch, id: 756}
+  - {name: Canada, code: ca, id: 124}
+  - {name: United States, code: us, id: 840}
+  - {name: Romania, code: ro, id: 642}
+  - {name: Bulgaria, code: bg, id: 100}
+  - {name: Liechtenstein, code: li, id: 438}
+  - {name: Poland, code: pl, id: 616}
+  - {name: Czechia, code: cz, id: 203}
+  - {name: Latvia, code: lv, id: 428}
+  - {name: Norway, code: no, id: 578}
+  - {name: Finland, code: fi, id: 246}
+  - {name: Estonia, code: ee, id: 233}
+  - {name: Morocco, code: ma, id: 504}
