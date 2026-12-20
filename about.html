@@ -29,23 +29,104 @@ navbar_title: About me
     </div>
 </div>
 
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-mountain"></i> Where I’m from</h6>
+    <div class="p-3 p-md-4">
+        <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <img src="{{ '/assets/images/photos/about/cotopaxi.jpg' | relative_url }}" alt="Cotopaxi volcano" loading="lazy" class="w-100 rounded-sm">
+                <p class="small text-muted mt-2 mb-0">Cotopaxi, the volcano that gives the province its name.</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+                <img src="{{ '/assets/images/photos/about/la-mana-sunset.jpg' | relative_url }}" alt="Sunset in La Maná" loading="lazy" class="w-100 rounded-sm">
+                <p class="small text-muted mt-2 mb-0">La Maná at sunset.</p>
+            </div>
+            <div class="col-md-4">
+                <img src="{{ '/assets/images/photos/about/la-mana-tree.jpg' | relative_url }}" alt="The big tree by the bridge in La Maná" loading="lazy" class="w-100 rounded-sm">
+                <p class="small text-muted mt-2 mb-0">The tree by the bridge. Everyone in La Maná has seen it.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% if site.data.countries %}
+{% assign cphotos = site.static_files | where_exp: "f", "f.path contains '/assets/images/countries/'" %}
+<style>
+    #visited-map { width: 100%; height: auto; display: block; }
+    #visited-map .c { fill: #e3e7ee; stroke: #fff; stroke-width: .4; }
+    #visited-map .v { fill: #2f7de1; cursor: pointer; outline: none; transition: fill .15s; }
+    #visited-map .h { fill: #f5a524; cursor: pointer; outline: none; transition: fill .15s; }
+    #visited-map .v:hover, #visited-map .v:focus, #visited-map .v.sel { fill: #174f9c; }
+    #visited-map .h:hover, #visited-map .h:focus, #visited-map .h.sel { fill: #c47d0b; }
+    #visited-map .dot { stroke: #fff; stroke-width: .8; }
+    .flag-btn { border: 0; background: none; padding: 0; margin: 0 .5rem .5rem 0; line-height: 0; border-radius: 3px; }
+    .flag-btn img { height: 22px; border: 1px solid #dee2e6; border-radius: 3px; }
+    .flag-btn:hover img, .flag-btn.sel img { outline: 2px solid #2f7de1; }
+    #map-tip { position: fixed; z-index: 1000; pointer-events: none; display: none; background: rgba(33,37,41,.92); color: #fff; font-size: .8rem; padding: .2rem .5rem; border-radius: .3rem; }
+</style>
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
     <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-globe-americas"></i> Where I have been ({{ total }} countries)</h6>
     <div class="p-3 p-md-4">
-        <img src="{{ '/assets/images/map/visited.svg' | relative_url }}" alt="World map with the countries I have visited" class="w-100 mb-3">
-        <div class="small text-muted mb-2">
+        {% include visited_map.svg %}
+        <div class="small text-muted mt-2 mb-3">
             <span class="d-inline-block rounded-circle align-middle mr-1" style="width:10px;height:10px;background:#f5a524"></span>Home
             <span class="d-inline-block rounded-circle align-middle ml-3 mr-1" style="width:10px;height:10px;background:#2f7de1"></span>Visited
+            <span class="ml-3">Click a country or a flag</span>
         </div>
+        <div id="country-panel" class="mb-3" style="display:none"></div>
         <div class="d-flex flex-wrap">
-            <img src="{{ '/assets/images/flags/' | append: site.data.countries.home.code | append: '.svg' | relative_url }}" alt="{{ site.data.countries.home.name }}" title="{{ site.data.countries.home.name }} (home)" loading="lazy" class="mr-2 mb-2 rounded-sm border" style="height:22px">
+            {% assign home = site.data.countries.home %}
+            <button type="button" class="flag-btn" data-code="{{ home.code }}" title="{{ home.name }} (home)"><img src="{{ '/assets/images/flags/' | append: home.code | append: '.svg' | relative_url }}" alt="{{ home.name }}" loading="lazy"></button>
             {% for c in site.data.countries.visited %}
-            <img src="{{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="{{ c.name }}" title="{{ c.name }}" loading="lazy" class="mr-2 mb-2 rounded-sm border" style="height:22px">
+            <button type="button" class="flag-btn" data-code="{{ c.code }}" title="{{ c.name }}"><img src="{{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="{{ c.name }}" loading="lazy"></button>
             {% endfor %}
         </div>
     </div>
 </div>
+<div id="map-tip"></div>
+<script>
+(function () {
+    var DATA = {
+        {%- assign all = site.data.countries.visited | push: site.data.countries.home -%}
+        {%- for c in all -%}
+        {%- assign p1 = '/assets/images/countries/' | append: c.code | append: '.' -%}
+        {%- assign p2 = '/assets/images/countries/' | append: c.code | append: '-' -%}
+        {{ c.code | jsonify }}: {
+            name: {{ c.name | jsonify }},
+            flag: {{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url | jsonify }},
+            home: {% if c.code == site.data.countries.home.code %}true{% else %}false{% endif %},
+            caption: {{ c.caption | default: "" | jsonify }},
+            photos: [{% assign first = true %}{% for f in cphotos %}{% if f.path contains p1 or f.path contains p2 %}{% unless first %}, {% endunless %}{{ f.path | relative_url | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+    };
+    var svg = document.getElementById('visited-map'), panel = document.getElementById('country-panel'), tip = document.getElementById('map-tip');
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+    function select(code) {
+        var d = DATA[code]; if (!d) return;
+        document.querySelectorAll('#visited-map .sel, .flag-btn.sel').forEach(function (e) { e.classList.remove('sel'); });
+        document.querySelectorAll('[data-code="' + code + '"]').forEach(function (e) { e.classList.add('sel'); });
+        var html = '<div class="d-flex align-items-center mb-2"><img src="' + esc(d.flag) + '" alt="" style="height:22px" class="mr-2 border rounded-sm"><strong>' + esc(d.name) + '</strong>' + (d.home ? ' <span class="badge badge-pill badge-warning ml-2">Home</span>' : '') + '</div>';
+        if (d.photos.length) {
+            html += '<div class="row">' + d.photos.map(function (p) { return '<div class="col-6 col-md-4 mb-2"><img src="' + esc(p) + '" alt="' + esc(d.name) + '" class="w-100 rounded-sm"></div>'; }).join('') + '</div>';
+        } else {
+            html += '<p class="small text-muted mb-0">Photos coming soon.</p>';
+        }
+        if (d.caption) html += '<p class="small mb-0">' + esc(d.caption) + '</p>';
+        panel.innerHTML = html; panel.style.display = 'block';
+    }
+    svg.addEventListener('click', function (e) { var t = e.target.closest('[data-code]'); if (t) select(t.getAttribute('data-code')); });
+    svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { var t = e.target.closest('[data-code]'); if (t) { e.preventDefault(); select(t.getAttribute('data-code')); } } });
+    svg.addEventListener('mousemove', function (e) {
+        var t = e.target.closest('[data-code]');
+        if (!t) { tip.style.display = 'none'; return; }
+        tip.textContent = DATA[t.getAttribute('data-code')].name; tip.style.display = 'block';
+        tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+    });
+    svg.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    document.querySelectorAll('.flag-btn').forEach(function (b) { b.addEventListener('click', function () { select(b.getAttribute('data-code')); }); });
+})();
+</script>
 {% endif %}
 
 {% assign diary = site.diary | sort: "date" | reverse %}

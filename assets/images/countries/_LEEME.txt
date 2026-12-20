@@ -1,0 +1,7 @@
+Fotos por pais para el mapa interactivo de la pagina About me.
+Nombra cada foto con el codigo de pais de 2 letras (el mismo que `code` en _data/countries.yml), por ejemplo:
+  mx.jpg   -> Mexico
+  jo.jpg   -> Jordan
+Para varias fotos del mismo pais: jo-1.jpg, jo-2.jpg, ...
+Al hacer clic en ese pais (o en su bandera) se muestran sus fotos. No hay que editar nada mas.
+Pie de foto opcional: anade `caption: "texto"` a ese pais en _data/countries.yml.
