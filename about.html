@@ -9,49 +9,24 @@ navbar_title: About me
 {% assign age = now_year | minus: 1997 %}
 {% if now_month < 5 %}{% assign age = age | minus: 1 %}{% endif %}
 {% assign total = site.data.countries.visited | size | plus: 1 %}
-
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-user"></i> About me</h6>
-    <div class="p-3 p-md-4">
-        <h4 class="font-weight-normal mb-1">Est. May ’97 &middot; La Maná, Ecuador</h4>
-        <p class="text-muted mb-3">{{ age }} years old &middot; from Cotopaxi, Ecuador</p>
-        <p class="mb-3">
-            I have visited <strong>{{ total }} countries</strong> so far, and I keep counting.
-        </p>
-        <ul class="list-unstyled mb-0 small">
-            <li class="mb-1"><i class="fas fa-music fa-fw text-muted"></i> <strong>On repeat:</strong> José Madero, Radiohead</li>
-            <li class="mb-1"><i class="fas fa-briefcase fa-fw text-muted"></i> <strong>Day job:</strong> AI Postdoctoral Researcher at Sensing Tools</li>
-            {% if site.data.profile.instagram %}
-            <li><i class="fab fa-instagram fa-fw text-muted"></i> <a href="https://www.instagram.com/{{ site.data.profile.instagram }}" target="_blank">@{{ site.data.profile.instagram }}</a></li>
-            {% endif %}
-        </ul>
-    </div>
-</div>
-
-<style>.photo-45 { aspect-ratio: 4 / 5; object-fit: cover; display: block; }</style>
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-mountain"></i> Where I’m from</h6>
-    <div class="p-3 p-md-4">
-        <div class="row">
-            <div class="col-md-4 mb-3 mb-md-0">
-                <img src="{{ '/assets/images/photos/about/cotopaxi.jpg' | relative_url }}" alt="Cotopaxi volcano" loading="lazy" class="w-100 rounded-sm photo-45">
-                <p class="small text-muted mt-2 mb-0">Cotopaxi, the volcano that gives the province its name.</p>
-            </div>
-            <div class="col-md-4 mb-3 mb-md-0">
-                <img src="{{ '/assets/images/photos/about/la-mana-sunset.jpg' | relative_url }}" alt="Sunset in La Maná" loading="lazy" class="w-100 rounded-sm photo-45" style="object-position:20% 50%">
-                <p class="small text-muted mt-2 mb-0">La Maná at sunset.</p>
-            </div>
-            <div class="col-md-4">
-                <img src="{{ '/assets/images/photos/about/la-mana-tree.jpg' | relative_url }}" alt="The big tree by the bridge in La Maná" loading="lazy" class="w-100 rounded-sm photo-45">
-                <p class="small text-muted mt-2 mb-0">The tree by the bridge. Everyone in La Maná has seen it.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-{% if site.data.countries %}
+{% assign home = site.data.countries.home %}
 {% assign cphotos = site.static_files | where_exp: "f", "f.path contains '/assets/images/countries/'" %}
+
 <style>
+    .about-hero { position: relative; border-radius: 1.2rem; overflow: hidden; color: #fff; min-height: 340px; background: #0b1d12 center 30% / cover no-repeat; box-shadow: 0 2px 10px rgba(20,30,60,.12); }
+    .about-hero:before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)); }
+    .about-hero .in { position: relative; z-index: 1; min-height: 340px; padding: 2rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+    .about-hero h1 { font-size: 2.8rem; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+    .about-hero .loc { font-size: 1.1rem; opacity: .95; margin-top: .3rem; }
+    .about-hero .loc img { height: 18px; border-radius: 3px; vertical-align: -3px; margin-right: .4rem; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+    .about-chip { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); padding: .2rem .8rem; border-radius: 99px; font-size: .85rem; margin: .8rem .5rem 0 0; }
+    .ig-btn { display: inline-flex; align-items: center; background: #fff; color: #1c2230 !important; padding: .65rem 1.2rem; border-radius: 99px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.25); text-decoration: none !important; margin-top: 1rem; }
+    .ig-btn i { font-size: 1.25rem; margin-right: .5rem; background: linear-gradient(45deg, #f9a03f, #e1306c, #833ab4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ig-btn:hover { transform: translateY(-1px); }
+    .a-card { background: #fff; border-radius: 1.2rem; box-shadow: 0 2px 10px rgba(20,30,60,.06); overflow: hidden; }
+    .a-label { font-weight: 600; font-size: .78rem; color: #6b7385; text-transform: uppercase; letter-spacing: .08em; }
+    .a-big { font-size: 3.6rem; line-height: 1; font-weight: 600; }
+    .photo-45 { aspect-ratio: 4 / 5; object-fit: cover; display: block; }
     #visited-map { width: 100%; height: auto; display: block; }
     #visited-map .c { fill: #e3e7ee; stroke: #fff; stroke-width: .4; }
     #visited-map .v { fill: #2f7de1; cursor: pointer; outline: none; transition: fill .15s; }
@@ -59,30 +34,105 @@ navbar_title: About me
     #visited-map .v:hover, #visited-map .v:focus, #visited-map .v.sel { fill: #174f9c; }
     #visited-map .h:hover, #visited-map .h:focus, #visited-map .h.sel { fill: #c47d0b; }
     #visited-map .dot { stroke: #fff; stroke-width: .8; }
-    .flag-btn { border: 0; background: none; padding: 0; margin: 0 .5rem .5rem 0; line-height: 0; border-radius: 3px; }
-    .flag-btn img { height: 22px; border: 1px solid #dee2e6; border-radius: 3px; }
-    .flag-btn:hover img, .flag-btn.sel img { outline: 2px solid #2f7de1; }
+    .flags { display: grid; grid-template-columns: repeat(6, 1fr); gap: .55rem; }
+    .flag-btn { border: 0; background: none; padding: 0; line-height: 0; border-radius: 5px; }
+    .flag-btn img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+    .flag-btn.home img { outline: 2px solid #f5a524; outline-offset: 1px; }
+    .flag-btn:hover img, .flag-btn.sel img { outline: 2px solid #2f7de1; outline-offset: 1px; }
     #map-tip { position: fixed; z-index: 1000; pointer-events: none; display: none; background: rgba(33,37,41,.92); color: #fff; font-size: .8rem; padding: .2rem .5rem; border-radius: .3rem; }
+    @media (max-width: 575px) { .about-hero h1 { font-size: 2.2rem; } .flags { grid-template-columns: repeat(5, 1fr); } }
 </style>
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-globe-americas"></i> Where I have been ({{ total }} countries)</h6>
-    <div class="p-3 p-md-4">
-        {% include visited_map.svg %}
-        <div class="small text-muted mt-2 mb-3">
-            <span class="d-inline-block rounded-circle align-middle mr-1" style="width:10px;height:10px;background:#f5a524"></span>Home
-            <span class="d-inline-block rounded-circle align-middle ml-3 mr-1" style="width:10px;height:10px;background:#2f7de1"></span>Visited
-            <span class="ml-3">Click a country or a flag</span>
+
+<!-- Hero -->
+<div class="about-hero my-3" style="background-image: url('{{ '/assets/images/photos/about/hero-aurora.jpg' | relative_url }}')">
+    <div class="in">
+        <div>
+            <h1>Luis Zhinin</h1>
+            <div class="loc"><img src="{{ '/assets/images/flags/' | append: home.code | append: '.svg' | relative_url }}" alt="{{ home.name }}">Est. May ’97 &middot; La Maná, Ecuador</div>
+            <div>
+                <span class="about-chip">{{ age }} years old</span>
+                <span class="about-chip">{{ total }} countries</span>
+                <span class="about-chip">José Madero &middot; Radiohead</span>
+            </div>
         </div>
-        <div id="country-panel" class="mb-3" style="display:none"></div>
-        <div class="d-flex flex-wrap">
-            {% assign home = site.data.countries.home %}
-            <button type="button" class="flag-btn" data-code="{{ home.code }}" title="{{ home.name }} (home)"><img src="{{ '/assets/images/flags/' | append: home.code | append: '.svg' | relative_url }}" alt="{{ home.name }}" loading="lazy"></button>
-            {% for c in site.data.countries.visited %}
-            <button type="button" class="flag-btn" data-code="{{ c.code }}" title="{{ c.name }}"><img src="{{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="{{ c.name }}" loading="lazy"></button>
-            {% endfor %}
+        {% if site.data.profile.instagram %}
+        <a class="ig-btn" target="_blank" href="https://www.instagram.com/{{ site.data.profile.instagram }}"><i class="fab fa-instagram"></i>@{{ site.data.profile.instagram }}</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Mapa + banderas -->
+<div class="row">
+    <div class="col-lg-8 mb-3">
+        <div class="a-card p-3 p-md-4 h-100">
+            <div class="a-label mb-2">Where I have been &middot; click a country</div>
+            {% include visited_map.svg %}
+            <div class="small text-muted mt-2">
+                <span class="d-inline-block rounded-circle align-middle mr-1" style="width:10px;height:10px;background:#f5a524"></span>Home
+                <span class="d-inline-block rounded-circle align-middle ml-3 mr-1" style="width:10px;height:10px;background:#2f7de1"></span>Visited
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-3">
+        <div class="a-card p-3 p-md-4 h-100">
+            <div class="a-label mb-2">Passport stamps</div>
+            <div class="a-big">{{ total }}</div>
+            <div class="small text-muted mb-3">countries visited, and counting</div>
+            <div class="flags">
+                <button type="button" class="flag-btn home" data-code="{{ home.code }}" title="{{ home.name }} (home)"><img src="{{ '/assets/images/flags/' | append: home.code | append: '.svg' | relative_url }}" alt="{{ home.name }}" loading="lazy"></button>
+                {% for c in site.data.countries.visited %}
+                <button type="button" class="flag-btn" data-code="{{ c.code }}" title="{{ c.name }}"><img src="{{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url }}" alt="{{ c.name }}" loading="lazy"></button>
+                {% endfor %}
+            </div>
         </div>
     </div>
 </div>
+<div id="country-card" class="a-card p-3 p-md-4 mb-3" style="display:none"><div id="country-panel"></div></div>
+
+<!-- De dónde soy -->
+<div class="a-card p-3 p-md-4 my-3">
+    <div class="d-flex align-items-center mb-1">
+        <img src="{{ '/assets/images/flags/' | append: home.code | append: '.svg' | relative_url }}" alt="{{ home.name }}" style="height:26px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)" class="mr-3">
+        <h4 class="mb-0 font-weight-normal">Where I’m from</h4>
+    </div>
+    <p class="text-muted mb-3">La Maná, Cotopaxi, Ecuador</p>
+    <p class="mb-4">I’m from <strong>La Maná</strong>, a city in the province of Cotopaxi, in Ecuador.</p>
+    <div class="row">
+        <div class="col-md-4 mb-3 mb-md-0">
+            <img src="{{ '/assets/images/photos/about/cotopaxi.jpg' | relative_url }}" alt="Cotopaxi volcano" loading="lazy" class="w-100 rounded-lg photo-45">
+            <p class="small text-muted mt-2 mb-0">Cotopaxi, the volcano that gives the province its name.</p>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+            <img src="{{ '/assets/images/photos/about/la-mana-sunset.jpg' | relative_url }}" alt="Sunset in La Maná" loading="lazy" class="w-100 rounded-lg photo-45" style="object-position:20% 50%">
+            <p class="small text-muted mt-2 mb-0">La Maná at sunset.</p>
+        </div>
+        <div class="col-md-4">
+            <img src="{{ '/assets/images/photos/about/la-mana-tree.jpg' | relative_url }}" alt="The big tree by the San Pablo river in La Maná" loading="lazy" class="w-100 rounded-lg photo-45">
+            <p class="small text-muted mt-2 mb-0">The tree by the San Pablo river, the mythical tree everyone in La Maná knows.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Diario -->
+{% assign diary = site.diary | sort: "date" | reverse %}
+{% if diary.size > 0 %}
+<div class="a-card p-3 p-md-4 my-3">
+    <div class="a-label mb-3">Diary</div>
+    <div class="row">
+        {% for entry in diary %}
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            {% if entry.photo %}
+            <a href="{{ entry.photo | relative_url }}" target="_blank"><img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" loading="lazy" class="w-100 rounded-lg photo-45"></a>
+            {% endif %}
+            <div class="small mt-1"><strong>{{ entry.title }}</strong></div>
+            <div class="small text-muted">{% if entry.when %}{{ entry.when }}{% if entry.place %} &middot; {% endif %}{% endif %}{% if entry.place and entry.place != entry.title %}{{ entry.place }}{% endif %}</div>
+            {% if entry.content != "" %}<div class="small mt-1">{{ entry.content }}</div>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
 <div id="map-tip"></div>
 <script>
 (function () {
@@ -94,13 +144,14 @@ navbar_title: About me
         {{ c.code | jsonify }}: {
             name: {{ c.name | jsonify }},
             flag: {{ '/assets/images/flags/' | append: c.code | append: '.svg' | relative_url | jsonify }},
-            home: {% if c.code == site.data.countries.home.code %}true{% else %}false{% endif %},
+            home: {% if c.code == home.code %}true{% else %}false{% endif %},
             caption: {{ c.caption | default: "" | jsonify }},
             photos: [{% assign first = true %}{% for f in cphotos %}{% if f.path contains p1 or f.path contains p2 %}{% unless first %}, {% endunless %}{{ f.path | relative_url | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]
         }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
     };
-    var svg = document.getElementById('visited-map'), panel = document.getElementById('country-panel'), tip = document.getElementById('map-tip');
+    var svg = document.getElementById('visited-map'), panel = document.getElementById('country-panel'),
+        card = document.getElementById('country-card'), tip = document.getElementById('map-tip');
     function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
     function select(code) {
         var d = DATA[code]; if (!d) return;
@@ -108,12 +159,12 @@ navbar_title: About me
         document.querySelectorAll('[data-code="' + code + '"]').forEach(function (e) { e.classList.add('sel'); });
         var html = '<div class="d-flex align-items-center mb-2"><img src="' + esc(d.flag) + '" alt="" style="height:22px" class="mr-2 border rounded-sm"><strong>' + esc(d.name) + '</strong>' + (d.home ? ' <span class="badge badge-pill badge-warning ml-2">Home</span>' : '') + '</div>';
         if (d.photos.length) {
-            html += '<div class="row">' + d.photos.map(function (p) { return '<div class="col-6 col-md-4 mb-2"><img src="' + esc(p) + '" alt="' + esc(d.name) + '" class="w-100 rounded-sm"></div>'; }).join('') + '</div>';
+            html += '<div class="row">' + d.photos.map(function (p) { return '<div class="col-6 col-md-3 mb-2"><img src="' + esc(p) + '" alt="' + esc(d.name) + '" class="w-100 rounded-lg"></div>'; }).join('') + '</div>';
         } else {
             html += '<p class="small text-muted mb-0">Photos coming soon.</p>';
         }
         if (d.caption) html += '<p class="small mb-0">' + esc(d.caption) + '</p>';
-        panel.innerHTML = html; panel.style.display = 'block';
+        panel.innerHTML = html; card.style.display = 'block';
     }
     svg.addEventListener('click', function (e) { var t = e.target.closest('[data-code]'); if (t) select(t.getAttribute('data-code')); });
     svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { var t = e.target.closest('[data-code]'); if (t) { e.preventDefault(); select(t.getAttribute('data-code')); } } });
@@ -127,25 +178,3 @@ navbar_title: About me
     document.querySelectorAll('.flag-btn').forEach(function (b) { b.addEventListener('click', function () { select(b.getAttribute('data-code')); }); });
 })();
 </script>
-{% endif %}
-
-{% assign diary = site.diary | sort: "date" | reverse %}
-{% if diary.size > 0 %}
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0"><i class="fas fa-book-open"></i> Diary</h6>
-    <div class="p-3 p-md-4">
-        <div class="row">
-            {% for entry in diary %}
-            <div class="col-6 col-md-4 col-lg-2 mb-3">
-                {% if entry.photo %}
-                <a href="{{ entry.photo | relative_url }}" target="_blank"><img src="{{ entry.photo | relative_url }}" alt="{{ entry.title }}" loading="lazy" class="w-100 rounded-sm photo-45"></a>
-                {% endif %}
-                <div class="small mt-1"><strong>{{ entry.title }}</strong></div>
-                <div class="small text-muted">{% if entry.when %}{{ entry.when }}{% if entry.place %} &middot; {% endif %}{% endif %}{% if entry.place and entry.place != entry.title %}{{ entry.place }}{% endif %}</div>
-                {% if entry.content != "" %}<div class="small mt-1">{{ entry.content }}</div>{% endif %}
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</div>
-{% endif %}
